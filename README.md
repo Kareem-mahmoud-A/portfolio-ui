@@ -36,6 +36,34 @@ import { PageShell, KpiCard, ChartFrame, BarList } from "@kareem/portfolio-ui";
 
 React 18 or newer is a peer dependency and is not bundled.
 
+## Known constraint: url() references in the shared CSS
+
+A consuming Vite build leaves `url()` references inside CSS imported from
+`node_modules` untouched. Point `tokens.css` at separate font files and every
+consumer silently falls back to system fonts while the build reports success,
+which is how a deployed site loses its typeface without anyone noticing.
+
+The fix, already applied in `build.mjs`: inline the fonts as data URIs so the
+stylesheet is self-contained.
+
+```js
+css = css.replace(/url\("\.\.\/fonts\/([^"]+)"\)/g, (_m, name) =>
+  `url("data:font/woff2;base64,${readFileSync(`fonts/${name}`).toString("base64")}")`);
+```
+
+If you add an image or another font to `tokens.css`, inline it the same way, or
+it will 404 only in a deployed consumer. Check with
+`grep -c "data:font/woff2" dist/assets/*.css` after a build: zero means the
+fonts are being referenced, not shipped.
+
+## Known constraint: grid rules and metric counts
+
+The shared `.kpi-grid` assumes six metrics: three per row below 1400px. A page
+with four metrics gets three and a stranded fourth. A consumer with a different
+count overrides it, and the override needs a more specific selector than the
+package's (`.main .kpi-grid`) because the package CSS can land after the app CSS
+in the bundle.
+
 ## Build
 
 ```bash
