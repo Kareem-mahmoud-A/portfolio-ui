@@ -1,0 +1,28 @@
+{
+  "name": "@kareem/portfolio-ui",
+  "version": "1.0.0",
+  "description": "The shared paper/ink/bronze design system behind Kareem's portfolio: tokens, chart frame, KPI card, bar list, table and page shell.",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./tokens.css": "./dist/tokens.css",
+    "./fonts/*": "./dist/fonts/*"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
