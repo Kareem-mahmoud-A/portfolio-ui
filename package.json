@@ -1,6 +1,6 @@
 {
   "name": "@kareem/portfolio-ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The shared paper/ink/bronze design system behind Kareem's portfolio: tokens, chart frame, KPI card, bar list, table and page shell.",
   "type": "module",
   "main": "dist/index.js",
