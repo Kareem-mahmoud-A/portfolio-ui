@@ -326,3 +326,10 @@ html[data-brand="pm25"] {             /* environment: sky and earth */
 .delta.up { color: var(--ok); background: var(--ok-soft); }
 .delta.down { color: var(--crit); background: var(--crit-soft); }
 .delta.flat { color: var(--muted); background: var(--surface-2); }
+
+/* display type per identity: the serif is part of a product's voice, not the base */
+html[data-brand="olist"] h1, html[data-brand="olist"] .brand-mark,
+html[data-brand="olist"] .kpi-value { font-family: var(--font-serif); letter-spacing: var(--tracking-tight); }
+html[data-brand="olist"] .kpi-value { font-weight: 600; }
+html[data-brand="cmapss"] .kpi-value, html[data-brand="demand"] .kpi-value { font-weight: 600; letter-spacing: var(--tracking-tight); }
+html[data-brand="nsl"] .kpi-value { font-weight: 600; letter-spacing: 0.01em; }
