@@ -50,6 +50,7 @@ html, body, #root { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans);
   font-size: var(--text-md); font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
 button, select, input { font-family: inherit; font-size: inherit; color: inherit; }
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--radius-sm); }
 
 /* ---------------------------------------------------------------- shell */
 .app { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; }
@@ -226,3 +227,102 @@ h1 { font-family: var(--font-serif); font-size: var(--text-2xl); font-weight: 60
   .heatmap-row { grid-template-columns: 62px repeat(13, minmax(0, 1fr)); }
   .heatmap-cell { font-size: 8px; }
 }
+
+
+/* ---------------------------------------------------------------- v1.1 additions */
+
+:root {
+  /* status: one meaning per colour, always paired with a word */
+  --ok: #2f6b4f; --ok-soft: #e7f0e9;
+  --warn: #8a5a12; --warn-soft: #f7efdd;
+  --crit: #9c3a24; --crit-soft: #f8e9e4;
+  --info: #35566b; --info-soft: #e8eff3;
+
+  /* elevation: three steps, no more */
+  --elev-1: 0 1px 2px rgba(22, 19, 15, 0.05);
+  --elev-2: 0 1px 2px rgba(22, 19, 15, 0.05), 0 8px 24px -18px rgba(22, 19, 15, 0.35);
+  --elev-3: 0 10px 30px -12px rgba(22, 19, 15, 0.25);
+
+  /* type: a real scale, so hierarchy is size and not only weight */
+  --text-2xs: 10.5px; --text-display: 34px; --text-metric: 26px;
+  --leading-tight: 1.25; --leading-normal: 1.6;
+  --tracking-tight: -0.02em; --tracking-wide: 0.08em;
+
+  /* focus: one ring, everywhere */
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+html[data-theme="dark"] {
+  --ok: #8fb89f; --ok-soft: rgba(143, 184, 159, 0.12);
+  --warn: #d8b26a; --warn-soft: rgba(216, 178, 106, 0.12);
+  --crit: #d38a72; --crit-soft: rgba(211, 138, 114, 0.12);
+  --info: #8fb0c4; --info-soft: rgba(143, 176, 196, 0.12);
+  --elev-1: none; --elev-2: none; --elev-3: none;
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+/* ---------------------------------------------------------------- identities
+   A product picks its identity with data-brand on <html>. Components never
+   change; only these values do. That is how one component quality serves
+   thirteen different products without one template. */
+
+html[data-brand="olist"] {            /* executive commerce: ink navy, brass, square */
+  --accent: #1f3a5f; --accent-strong: #2f5580; --accent-soft: rgba(31, 58, 95, 0.08);
+  --series-1: #1f3a5f; --series-2: #b8862f; --series-3: #6b8299; --series-4: #2f6b4f; --series-5: #9c3a24;
+  --radius-sm: 2px; --radius-md: 3px; --radius-lg: 4px;
+  --font-display: "Fraunces", Georgia, serif;
+}
+html[data-brand="cmapss"] {           /* industrial: steel, amber warning, tight radius */
+  --accent: #b45309; --accent-strong: #d97706; --accent-soft: rgba(180, 83, 9, 0.10);
+  --series-1: #b45309; --series-2: #3f6b52; --series-3: #64748b; --series-4: #9c3a24; --series-5: #8a8178;
+  --radius-sm: 2px; --radius-md: 2px; --radius-lg: 3px;
+}
+html[data-brand="demand"] {           /* planning: deep teal, sand, generous radius */
+  --accent: #0f5f5c; --accent-strong: #157f7a; --accent-soft: rgba(15, 95, 92, 0.09);
+  --series-1: #0f5f5c; --series-2: #c08a3e; --series-3: #7a8f8d; --series-4: #3f6b52; --series-5: #9c3a24;
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 10px;
+}
+html[data-brand="pharmacy"] {         /* commercial Arabic: green + bronze */
+  --accent: #1f6f5c; --accent-strong: #2c8a72; --accent-soft: rgba(31, 111, 92, 0.10);
+  --series-1: #1f6f5c; --series-2: #a9713f; --series-3: #7d8f86; --series-4: #3f6b52; --series-5: #9c3a24;
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 14px;
+}
+html[data-brand="nsl"] {              /* SOC: near-black, signal red, mono figures */
+  --bg: #0b0f14; --surface: #11171f; --surface-2: #18202a; --surface-3: #1f2937;
+  --text: #e8edf4; --text-2: #a7b3c2; --muted: #7d8794;
+  --hairline: rgba(232, 237, 244, 0.10); --hairline-strong: rgba(232, 237, 244, 0.18);
+  --accent: #c2410c; --accent-strong: #ea580c; --accent-soft: rgba(194, 65, 12, 0.14);
+  --series-1: #c2410c; --series-2: #38bdf8; --series-3: #94a3b8; --series-4: #22c55e; --series-5: #eab308;
+  --grid: rgba(232, 237, 244, 0.08);
+  --radius-sm: 2px; --radius-md: 3px; --radius-lg: 4px;
+}
+html[data-brand="pm25"] {             /* environment: sky and earth */
+  --accent: #1d6a8c; --accent-strong: #2a86ad; --accent-soft: rgba(29, 106, 140, 0.09);
+  --series-1: #1d6a8c; --series-2: #b8862f; --series-3: #6b8299; --series-4: #3f6b52; --series-5: #9c3a24;
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 10px;
+}
+
+
+/* ---------------------------------------------------------------- new components */
+.alert { border: 1px solid var(--hairline); border-left: 3px solid var(--info);
+  background: var(--info-soft); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm); color: var(--text-2); }
+.alert-title { font-weight: 600; color: var(--text); margin-bottom: 2px; font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+.alert-ok { border-left-color: var(--ok); background: var(--ok-soft); }
+.alert-warn { border-left-color: var(--warn); background: var(--warn-soft); }
+.alert-crit { border-left-color: var(--crit); background: var(--crit-soft); }
+
+.segmented { display: inline-flex; border: 1px solid var(--hairline); border-radius: var(--radius-md);
+  overflow: hidden; background: var(--surface); }
+.segment { position: relative; font-size: var(--text-xs); }
+.segment input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.segment span { display: block; padding: 6px 12px; color: var(--text-2); cursor: pointer;
+  border-right: 1px solid var(--hairline); white-space: nowrap; }
+.segment:last-child span { border-right: none; }
+.segment.is-on span { background: var(--accent); color: #fff; }
+.segment input:focus-visible + span { box-shadow: var(--focus); }
+
+.delta { font-size: var(--text-2xs); font-weight: 600; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.delta.up { color: var(--ok); background: var(--ok-soft); }
+.delta.down { color: var(--crit); background: var(--crit-soft); }
+.delta.flat { color: var(--muted); background: var(--surface-2); }
