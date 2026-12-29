@@ -1,6 +1,5 @@
-/* Every chart renders through this frame. It owns the plot margins and the
-   axis defaults, so a tick label can never be clipped by the card: the frame
-   reserves the space, and the axes use the same numbers everywhere. */
+/* Every chart renders through this frame. It owns the plot margins, axis
+   defaults, question-driven heading, and verified takeaway slot. */
 import React from "react";
 
 export const CHART_MARGIN = { top: 6, right: 14, bottom: 6, left: 4 };
@@ -26,7 +25,7 @@ export const axisY = {
 
 export const gridProps = { stroke: "var(--grid)", vertical: false };
 
-export default function ChartFrame({ title, note, height = 260, children, aside }) {
+export default function ChartFrame({ title, note, takeaway, height = 260, children, aside }) {
   const auto = height === "auto";
   return (
     <section className="chart-card">
@@ -38,6 +37,11 @@ export default function ChartFrame({ title, note, height = 260, children, aside 
            style={auto ? undefined : { height }}>
         {children}
       </div>
+      {takeaway ? (
+        <div className="chart-takeaway">
+          <strong>Key takeaway:</strong> {takeaway}
+        </div>
+      ) : null}
       {aside ? <div className="chart-note" style={{ marginTop: 8 }}>{aside}</div> : null}
     </section>
   );

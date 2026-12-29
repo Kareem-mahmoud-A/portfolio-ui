@@ -4,6 +4,7 @@ export { default as BarList } from "./components/BarList.jsx";
 export { default as DataTable } from "./components/DataTable.jsx";
 export { default as EmptyState } from "./components/EmptyState.jsx";
 export { default as PageShell } from "./components/PageShell.jsx";
+export { default as ContextStrip } from "./components/ContextStrip.jsx";
 export { default as Alert } from "./components/Alert.jsx";
 export { default as Delta } from "./components/Delta.jsx";
 export { default as SegmentedControl } from "./components/SegmentedControl.jsx";

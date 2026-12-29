@@ -20,7 +20,7 @@ var axisY = {
   tickLine: false
 };
 var gridProps = { stroke: "var(--grid)", vertical: false };
-function ChartFrame({ title, note, height = 260, children, aside }) {
+function ChartFrame({ title, note, takeaway, height = 260, children, aside }) {
   const auto = height === "auto";
   return /* @__PURE__ */ jsxs("section", { className: "chart-card", children: [
     /* @__PURE__ */ jsxs("div", { className: "chart-head", children: [
@@ -35,6 +35,11 @@ function ChartFrame({ title, note, height = 260, children, aside }) {
         children
       }
     ),
+    takeaway ? /* @__PURE__ */ jsxs("div", { className: "chart-takeaway", children: [
+      /* @__PURE__ */ jsx("strong", { children: "Key takeaway:" }),
+      " ",
+      takeaway
+    ] }) : null,
     aside ? /* @__PURE__ */ jsx("div", { className: "chart-note", style: { marginTop: 8 }, children: aside }) : null
   ] });
 }
@@ -42,15 +47,19 @@ function ChartFrame({ title, note, height = 260, children, aside }) {
 // src/components/KpiCard.jsx
 import React2 from "react";
 import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
-function KpiCard({ label, value, hint, delta, sub, icon }) {
+function KpiCard({ label, value, unit, formula, hint, delta, sub, icon }) {
   const direction = !delta ? null : delta.startsWith("+") || delta.startsWith("\u25B2") ? "up" : delta.startsWith("-") || delta.startsWith("\u25BC") ? "down" : "flat";
-  return /* @__PURE__ */ jsxs2("div", { className: "kpi", title: hint || void 0, children: [
+  const defText = formula || sub;
+  return /* @__PURE__ */ jsxs2("div", { className: "kpi", title: hint || formula || void 0, children: [
     /* @__PURE__ */ jsxs2("div", { className: "kpi-head", children: [
       /* @__PURE__ */ jsx2("div", { className: "kpi-label", style: hint ? { cursor: "help" } : void 0, children: label }),
       icon ? /* @__PURE__ */ jsx2("span", { className: "kpi-icon", "aria-hidden": "true", children: icon }) : null
     ] }),
-    /* @__PURE__ */ jsx2("div", { className: "kpi-value", children: value }),
-    sub ? /* @__PURE__ */ jsx2("div", { className: "kpi-sub", children: sub }) : null,
+    /* @__PURE__ */ jsxs2("div", { className: "kpi-value", children: [
+      value,
+      unit ? /* @__PURE__ */ jsx2("span", { className: "kpi-unit", children: unit }) : null
+    ] }),
+    defText ? /* @__PURE__ */ jsx2("div", { className: "kpi-sub", children: defText }) : null,
     delta ? /* @__PURE__ */ jsx2("div", { className: `kpi-delta ${direction}`, children: delta }) : null
   ] });
 }
@@ -108,26 +117,37 @@ function PageShell({ eyebrow, title, subtitle, badge, filters, footer, children 
   ] });
 }
 
-// src/components/Alert.jsx
+// src/components/ContextStrip.jsx
 import React7 from "react";
 import { jsx as jsx7, jsxs as jsxs6 } from "react/jsx-runtime";
+function ContextStrip({ items = [] }) {
+  if (!items.length) return null;
+  return /* @__PURE__ */ jsx7("section", { className: "context-strip", "aria-label": "Dataset and analytical scope", children: items.map((item) => /* @__PURE__ */ jsxs6("div", { className: "context-item", children: [
+    /* @__PURE__ */ jsx7("span", { className: "context-label", children: item.label }),
+    /* @__PURE__ */ jsx7("span", { className: "context-value", children: item.value })
+  ] }, item.label)) });
+}
+
+// src/components/Alert.jsx
+import React8 from "react";
+import { jsx as jsx8, jsxs as jsxs7 } from "react/jsx-runtime";
 function Alert({ tone = "info", title, children }) {
-  return /* @__PURE__ */ jsxs6("div", { className: `alert alert-${tone}`, role: tone === "crit" ? "alert" : "note", children: [
-    title ? /* @__PURE__ */ jsx7("div", { className: "alert-title", children: title }) : null,
-    /* @__PURE__ */ jsx7("div", { className: "alert-body", children })
+  return /* @__PURE__ */ jsxs7("div", { className: `alert alert-${tone}`, role: tone === "crit" ? "alert" : "note", children: [
+    title ? /* @__PURE__ */ jsx8("div", { className: "alert-title", children: title }) : null,
+    /* @__PURE__ */ jsx8("div", { className: "alert-body", children })
   ] });
 }
 
 // src/components/Delta.jsx
-import React8 from "react";
-import { jsx as jsx8, jsxs as jsxs7 } from "react/jsx-runtime";
+import React9 from "react";
+import { jsx as jsx9, jsxs as jsxs8 } from "react/jsx-runtime";
 function Delta({ value, base, invert = false, suffix = "" }) {
-  if (!base) return /* @__PURE__ */ jsx8("span", { className: "delta flat", children: "no comparable period" });
+  if (!base) return /* @__PURE__ */ jsx9("span", { className: "delta flat", children: "no comparable period" });
   const d = (value - base) / base;
   const good = invert ? d < 0 : d > 0;
   const tone = Math.abs(d) < 5e-3 ? "flat" : good ? "up" : "down";
   const arrow = Math.abs(d) < 5e-3 ? "=" : d > 0 ? "\u25B2" : "\u25BC";
-  return /* @__PURE__ */ jsxs7("span", { className: `delta ${tone}`, title: `against ${base.toLocaleString()}${suffix}`, children: [
+  return /* @__PURE__ */ jsxs8("span", { className: `delta ${tone}`, title: `against ${base.toLocaleString()}${suffix}`, children: [
     arrow,
     " ",
     (Math.abs(d) * 100).toFixed(1),
@@ -136,11 +156,11 @@ function Delta({ value, base, invert = false, suffix = "" }) {
 }
 
 // src/components/SegmentedControl.jsx
-import React9 from "react";
-import { jsx as jsx9, jsxs as jsxs8 } from "react/jsx-runtime";
+import React10 from "react";
+import { jsx as jsx10, jsxs as jsxs9 } from "react/jsx-runtime";
 function SegmentedControl({ label, value, options, onChange }) {
-  return /* @__PURE__ */ jsx9("div", { className: "segmented", role: "radiogroup", "aria-label": label, children: options.map((o) => /* @__PURE__ */ jsxs8("label", { className: `segment${o.value === value ? " is-on" : ""}`, children: [
-    /* @__PURE__ */ jsx9(
+  return /* @__PURE__ */ jsx10("div", { className: "segmented", role: "radiogroup", "aria-label": label, children: options.map((o) => /* @__PURE__ */ jsxs9("label", { className: `segment${o.value === value ? " is-on" : ""}`, children: [
+    /* @__PURE__ */ jsx10(
       "input",
       {
         type: "radio",
@@ -150,7 +170,7 @@ function SegmentedControl({ label, value, options, onChange }) {
         onChange: () => onChange(o.value)
       }
     ),
-    /* @__PURE__ */ jsx9("span", { children: o.label })
+    /* @__PURE__ */ jsx10("span", { children: o.label })
   ] }, o.value)) });
 }
 
@@ -192,6 +212,7 @@ export {
   BarList,
   CHART_MARGIN,
   ChartFrame,
+  ContextStrip,
   DataTable,
   Delta,
   EmptyState,

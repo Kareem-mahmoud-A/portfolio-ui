@@ -1,6 +1,6 @@
 {
   "name": "@kareem/portfolio-ui",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "The shared design system behind Kareem's dashboards: tokens, identity layer, chart frame, KPI card, bar list, table, alert, segmented control and page shell.",
   "type": "module",
   "main": "dist/index.js",
