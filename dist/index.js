@@ -104,6 +104,52 @@ function PageShell({ eyebrow, title, subtitle, badge, filters, footer, children 
   ] });
 }
 
+// src/components/Alert.jsx
+import React7 from "react";
+import { jsx as jsx7, jsxs as jsxs6 } from "react/jsx-runtime";
+function Alert({ tone = "info", title, children }) {
+  return /* @__PURE__ */ jsxs6("div", { className: `alert alert-${tone}`, role: tone === "crit" ? "alert" : "note", children: [
+    title ? /* @__PURE__ */ jsx7("div", { className: "alert-title", children: title }) : null,
+    /* @__PURE__ */ jsx7("div", { className: "alert-body", children })
+  ] });
+}
+
+// src/components/SegmentedControl.jsx
+import React8 from "react";
+import { jsx as jsx8, jsxs as jsxs7 } from "react/jsx-runtime";
+function SegmentedControl({ label, value, options, onChange }) {
+  return /* @__PURE__ */ jsx8("div", { className: "segmented", role: "radiogroup", "aria-label": label, children: options.map((o) => /* @__PURE__ */ jsxs7("label", { className: `segment${o.value === value ? " is-on" : ""}`, children: [
+    /* @__PURE__ */ jsx8(
+      "input",
+      {
+        type: "radio",
+        name: label,
+        value: o.value,
+        checked: o.value === value,
+        onChange: () => onChange(o.value)
+      }
+    ),
+    /* @__PURE__ */ jsx8("span", { children: o.label })
+  ] }, o.value)) });
+}
+
+// src/components/Delta.jsx
+import React9 from "react";
+import { jsx as jsx9, jsxs as jsxs8 } from "react/jsx-runtime";
+function Delta({ value, base, invert = false, suffix = "" }) {
+  if (!base) return /* @__PURE__ */ jsx9("span", { className: "delta flat", children: "no comparable period" });
+  const d = (value - base) / base;
+  const good = invert ? d < 0 : d > 0;
+  const tone = Math.abs(d) < 5e-3 ? "flat" : good ? "up" : "down";
+  const arrow = Math.abs(d) < 5e-3 ? "=" : d > 0 ? "\u25B2" : "\u25BC";
+  return /* @__PURE__ */ jsxs8("span", { className: `delta ${tone}`, title: `against ${base.toLocaleString()}${suffix}`, children: [
+    arrow,
+    " ",
+    (Math.abs(d) * 100).toFixed(1),
+    "%"
+  ] });
+}
+
 // src/lib/format.js
 var money = (v) => {
   if (v === null || v === void 0 || Number.isNaN(v)) return "\u2014";
@@ -138,13 +184,16 @@ var shortMonth = (iso) => {
   });
 };
 export {
+  Alert,
   BarList,
   CHART_MARGIN,
   ChartFrame,
   DataTable,
+  Delta,
   EmptyState,
   KpiCard,
   PageShell,
+  SegmentedControl,
   TICK,
   X_AXIS_HEIGHT,
   axisX,
